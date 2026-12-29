@@ -33,7 +33,7 @@ button:disabled { background: var(--raised); color: var(--muted); cursor: defaul
 :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 
-#tabs { position: fixed; inset: auto 0 0; z-index: 10; display: flex; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: rgb(17 18 21 / 0.96); backdrop-filter: blur(16px); }
+#tabs { position: fixed; inset: auto 0 0; z-index: 10; display: flex; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: #111215; }
 #tabs a { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.25rem; height: var(--tabs); font-size: 0.75rem; font-weight: 560; text-decoration: none; color: var(--muted); }
 #tabs a:not([href]) { opacity: 0.45; }
 #tabs svg { width: 1.25rem; }
@@ -97,9 +97,12 @@ input::placeholder { color: #8d909b; }
 .shot.none { background: var(--raised); color: var(--muted); font-size: 0.875rem; text-align: center; padding: 1rem; }
 .shot.none svg { width: 2rem; margin-bottom: 0.4rem; }
 .shot.none div { display: grid; justify-items: center; }
-.info { display: grid; gap: 0.15rem; padding: 0.8rem 0.9rem 0.95rem; }
-.info b { font-weight: 620; overflow-wrap: anywhere; }
-.info span { font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; }
+.info { display: block; min-width: 0; padding: 0.8rem 0.9rem 0.95rem; }
+.info > :is(b, span) { display: block; }
+.info > * + * { margin-top: 0.15rem; }
+.cards > li, .cardbox, .card, .sheet > * { min-width: 0; }
+.info b { font-weight: 620; overflow-wrap: break-word; }
+.info span { font-size: 0.875rem; color: var(--muted); overflow-wrap: break-word; }
 .star { color: var(--gold) !important; }
 .info p { margin-top: 0.35rem; font-size: 0.9rem; color: #c9ccd4; }
 .info .year { color: var(--text); font-weight: 560; }
@@ -115,7 +118,7 @@ dialog::backdrop { background: rgb(5 5 6 / 0.82); }
 dialog .shot { border-radius: 0; }
 @media (min-width: 40rem) { dialog .shot { aspect-ratio: auto; height: min(24rem, 45dvh); } }
 .sheet { display: grid; gap: 0.75rem; padding: 1rem 1.1rem 1.2rem; }
-.sheet h2 { font-size: 1.3rem; letter-spacing: -0.03em; text-transform: none; color: var(--text); overflow-wrap: anywhere; }
+.sheet h2 { font-size: 1.3rem; letter-spacing: -0.03em; text-transform: none; color: var(--text); overflow-wrap: break-word; }
 .sheet p { color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--gap); }
 .actions .primary { flex: 1 1 12rem; }
@@ -164,7 +167,7 @@ dialog .shot { border-radius: 0; }
 #admin .error { min-height: 1.4rem; color: var(--accent-text); }
 .gone { display: grid; gap: 0.5rem; }
 .gone li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-.gone span { color: var(--muted); overflow-wrap: anywhere; }
+.gone span { color: var(--muted); overflow-wrap: break-word; }
 .gone b { color: var(--text); font-weight: 620; }
 @media (max-width: 40rem) { #bar.on strong { display: none; } #bar.on button { flex: 1 1 auto; padding: 0 0.6rem; font-size: 0.8125rem; } .actions .delete-in { grid-column: 1 / -1; order: 1; } }
 dialog #toast { bottom: auto; top: calc(env(safe-area-inset-top) + 1rem); }
@@ -185,7 +188,7 @@ dialog #toast { bottom: auto; top: calc(env(safe-area-inset-top) + 1rem); }
 .points li { max-width: 75ch; }
 ol.points { padding-left: 1.25rem; }
 .points b { font-weight: 640; }
-.cite { font-size: 0.875rem; color: var(--accent-text); overflow-wrap: anywhere; }
+.cite { font-size: 0.875rem; color: var(--accent-text); overflow-wrap: break-word; }
 .overview { display: grid; gap: 1.1rem; }
 .overview section { display: grid; gap: 0.5rem; align-content: start; }
 .overview h2 { font-size: 0.8125rem; letter-spacing: 0.065em; text-transform: uppercase; color: var(--accent-text); }
@@ -197,7 +200,7 @@ ol.points { padding-left: 1.25rem; }
 .mech dl { display: grid; gap: 0.35rem; margin: 0; }
 .mech dl > div { display: grid; grid-template-columns: 3.25rem 1fr; gap: 0.5rem; }
 .mech dt { font-weight: 640; font-size: 0.9375rem; }
-.mech dd { margin: 0; color: #c9ccd4; max-width: 70ch; overflow-wrap: anywhere; }
+.mech dd { margin: 0; color: #c9ccd4; max-width: 70ch; overflow-wrap: break-word; }
 .mech .plus dt { color: #7ad69a; }
 .mech .minus dt { color: #f0a58f; }
 .mech .mend dt { color: var(--accent-text); }
@@ -348,15 +351,15 @@ body:has(#bar.on):has(#tray:not([hidden])) #toast { bottom: calc(var(--tabs) + e
 .versus article > :not(.card) { padding: 1rem 1.1rem 0; min-width: 0; }
 .versus article > .actions { padding-bottom: 1.1rem; align-content: end; }
 .versus .who { display: grid; gap: 0.2rem; align-content: start; }
-.versus h2 { color: var(--text); text-transform: none; font-size: 1.3rem; font-weight: 660; letter-spacing: -0.03em; overflow-wrap: anywhere; }
-.versus .who p { font-size: 0.9rem; color: var(--muted); overflow-wrap: anywhere; }
+.versus h2 { color: var(--text); text-transform: none; font-size: 1.3rem; font-weight: 660; letter-spacing: -0.03em; overflow-wrap: break-word; }
+.versus .who p { font-size: 0.9rem; color: var(--muted); overflow-wrap: break-word; }
 .versus section { display: grid; gap: 0.35rem; align-content: start; }
 .versus h3 { font-size: 0.9375rem; font-weight: 640; letter-spacing: 0; }
 .versus .for h3 { color: #7ad69a; }
 .versus .against h3 { color: #f0a58f; }
 .versus .copy h3 { color: var(--amber, #f0a53a); }
 .versus .for p { font-size: 1.1rem; font-weight: 560; line-height: 1.4; color: var(--text); }
-.versus section :is(p, li) { color: #c9ccd4; overflow-wrap: anywhere; }
+.versus section :is(p, li) { color: #c9ccd4; overflow-wrap: break-word; }
 .versus ul { display: grid; gap: 0.35rem; margin: 0; padding-left: 1.1rem; list-style: disc; }
 .versus li > b { color: var(--text); font-weight: 600; }
 .versus .fix { display: block; margin-top: 0.15rem; color: var(--muted); }
@@ -380,7 +383,7 @@ body:has(#bar.on):has(#tray:not([hidden])) #toast { bottom: calc(var(--tabs) + e
 .pickers { align-items: start; }
 .field small { font-size: 0.875rem; color: var(--gold); }
 .field .guess { color: var(--muted); }
-.catch { font-size: 0.925rem; color: #c9ccd4; overflow-wrap: anywhere; }
+.catch { font-size: 0.925rem; color: #c9ccd4; overflow-wrap: break-word; }
 .catch b { color: var(--gold) !important; font-weight: 600; }
 .fitted { display: grid; gap: 0.35rem; padding: 0.9rem 1rem; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--gold); }
 .fitted li { max-width: 75ch; color: #c9ccd4; }
@@ -394,30 +397,31 @@ body:has(#bar.on):has(#tray:not([hidden])) #toast { bottom: calc(var(--tabs) + e
 /* Real-world mechanisms */
 .steals .how { margin: -0.25rem 0 0.25rem; }
 .stealgrid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); align-items: start; }
-.steal { display: grid; gap: 0.35rem; min-width: 0; padding-bottom: 0.75rem; overflow: hidden; border-radius: var(--radius); background: var(--surface); box-shadow: var(--edge); }
+.steal { min-width: 0; padding-bottom: 0.75rem; overflow: hidden; contain: layout paint style; border-radius: var(--radius); background: var(--surface); box-shadow: var(--edge); }
 .steal > :not(.picture) { padding: 0 1rem; }
-.steal .words { display: grid; gap: 0.45rem; padding-top: 0.75rem; }
+.steal .words { padding-top: 0.75rem; padding-bottom: 0.5rem; }
+.steal .words > * + * { margin-top: 0.45rem; }
 .steal :is(h2, h3) { color: var(--text); text-transform: none; font-size: 1.2rem; font-weight: 640; letter-spacing: -0.03em; }
 .steal h4 { margin: 0.9rem 0 0.35rem; font-size: 0.9375rem; font-weight: 640; }
-.steal .words p { color: #c9ccd4; overflow-wrap: anywhere; }
+.steal .words p { color: #c9ccd4; overflow-wrap: break-word; }
 .steal .words p b { color: var(--text); font-weight: 620; }
 .steal .vs { font-size: 0.95rem; }
-.picture { display: grid; }
-.scene { background: #eceef2; aspect-ratio: 320 / 200; }
-.scene svg { display: block; width: 100%; height: 100%; stroke: none; fill: initial; stroke-width: initial; }
+.picture { display: block; }
+.scene { background: linear-gradient(#f7f8fb, #dfe4ec); aspect-ratio: 320 / 200; contain: strict; }
+.scene svg { display: block; width: 100%; height: 100%; stroke: none; fill: initial; stroke-width: initial; shape-rendering: geometricPrecision; text-rendering: geometricPrecision; }
 .mover { display: grid; grid-template-columns: auto auto 1fr; gap: 0.75rem; align-items: center; padding: 0.6rem 1rem 0; }
 .mover button { min-width: 5.25rem; min-height: 2.75rem; }
 .mover label { font-size: 0.9rem; font-weight: 560; color: var(--muted); }
 .mover input { width: 100%; min-width: 0; height: 2.75rem; margin: 0; cursor: pointer; }
 .picture figure { display: grid; gap: 0.5rem; margin: 0; }
-.picture figure img { display: block; width: 100%; aspect-ratio: 320 / 200; object-fit: contain; background: #eceef2; }
-.picture figcaption, .picture figure .note { padding: 0 1rem; font-size: 0.8125rem; color: var(--muted); overflow-wrap: anywhere; }
+.picture figure img { display: block; width: 100%; aspect-ratio: 320 / 200; object-fit: scale-down; background: #eceef2; }
+.picture figcaption, .picture figure .note { padding: 0 1rem; font-size: 0.8125rem; color: var(--muted); overflow-wrap: break-word; }
 .picture figcaption .cite { font-size: inherit; }
 .swapper { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; padding: 0.5rem 0.5rem; }
 .swapper button { min-height: 2.75rem; font-size: 0.9rem; }
 .steal .points { display: grid; gap: 0.35rem; padding-left: 0; }
 .steal ol.points { padding-left: 1.35rem; }
-.steal .points li { font-size: 0.95rem; color: #c9ccd4; overflow-wrap: anywhere; }
+.steal .points li { font-size: 0.95rem; color: #c9ccd4; overflow-wrap: break-word; }
 .steal .points b { color: var(--text); font-weight: 600; }
 .steal .about[open] { padding-bottom: 0.75rem; }
 .steal .about > summary { display: flex; justify-content: space-between; min-height: var(--tap); }
@@ -425,7 +429,7 @@ body:has(#bar.on):has(#tray:not([hidden])) #toast { bottom: calc(var(--tabs) + e
 .tradeoff { display: grid; gap: 0.35rem; margin: 0.9rem 0 0; }
 .tradeoff > div { display: grid; grid-template-columns: 3rem 1fr; gap: 0.5rem; }
 .tradeoff dt { font-weight: 640; font-size: 0.9375rem; }
-.tradeoff dd, .tech dd { margin: 0; font-size: 0.95rem; color: #c9ccd4; overflow-wrap: anywhere; }
+.tradeoff dd, .tech dd { margin: 0; font-size: 0.95rem; color: #c9ccd4; overflow-wrap: break-word; }
 .tradeoff .plus dt { color: #7ad69a; }
 .tradeoff .minus dt { color: #f0a58f; }
 .tradeoff .mend dt { color: var(--accent-text); }
@@ -450,6 +454,11 @@ body:has(#bar.on):has(#tray:not([hidden])) #toast { bottom: calc(var(--tabs) + e
 .steal .about > p:first-of-type { color: #c9ccd4; }
 .want { max-width: 26rem; }
 .ideas { display: grid; gap: 2rem; }
+
+/* Cards far off the screen wait until you scroll near them. */
+.cards:not(.singles) > li { content-visibility: auto; contain-intrinsic-size: auto 18.5rem; }
+.cards .card:focus-visible { outline-offset: -2px; }
+.steal .about > summary + h4 { margin-top: 0; }
     </style>
   </head>
   <body>
@@ -1408,13 +1417,15 @@ const STEAL_GROUPS = ["Shoot", "Collect and feed", "Lift and reach", "Grab", "Jo
 const stealFor = (g) => (window.STEAL || []).filter((m) => m.pages.includes(g));
 function stealPicture(m) {
   const box = h("div", { class: "scene" }), draw = SCENES[m.id], pic = h("div", { class: "picture" }), id = "move-" + m.id;
-  const paint = (t) => { box.innerHTML = `<svg viewBox="0 0 320 200" role="img" aria-label="${m.name}, moving drawing">${draw(t)}</svg>`; };
-  const slide = h("input", { type: "range", id, min: "0", max: "100", value: "0", oninput: () => { stop(); paint(slide.value / 100); } });
+  if (draw) { paints(); box.innerHTML = `<svg viewBox="0 0 320 200" role="img" aria-label="${m.name}, moving drawing"><g></g></svg>`; }
+  const art = box.querySelector("g"), paint = (t) => { art.innerHTML = draw(t); };
+  const slide = h("input", { type: "range", id, min: "0", max: "1000", value: "0", oninput: () => { stop(); paint(slide.value / 1000); } });
   let frame = 0; const play = h("button", { type: "button", onclick: () => (frame ? stop() : start()) }, "Play");
-  const stop = () => { cancelAnimationFrame(frame); frame = 0; play.textContent = "Play"; };
+  const eye = new IntersectionObserver((seen) => { if (!seen[seen.length - 1].isIntersecting) stop(); });
+  const stop = () => { cancelAnimationFrame(frame); eye.disconnect(); frame = 0; play.textContent = "Play"; };
   const start = () => {
-    const from = performance.now() - (slide.value / 100) * draw.time; play.textContent = "Pause";
-    const step = (now) => { if (!box.isConnected) return stop(); const x = ((now - from) / draw.time) % (draw.loop ? 1.2 : 2), t = draw.loop ? Math.min(1, x) : x > 1 ? 2 - x : x; slide.value = Math.round(t * 100); paint(t); frame = requestAnimationFrame(step); };
+    const at = slide.value / 1000, from = performance.now() - (draw.loop ? at : Math.acos(1 - 2 * at) / Math.PI) * draw.time; play.textContent = "Pause"; eye.observe(box);
+    const step = (now) => { if (!box.isConnected) return stop(); const x = ((now - from) / draw.time) % (draw.loop ? 1.2 : 2), t = draw.loop ? Math.min(1, x) : (1 - Math.cos(x * Math.PI)) / 2; slide.value = Math.round(t * 1000); paint(t); frame = requestAnimationFrame(step); };
     frame = requestAnimationFrame(step);
   };
   const moving = draw && h("div", { class: "moving" }, box, h("div", { class: "mover" }, play, h("label", { for: id }, "Move it"), slide));
@@ -1427,18 +1438,18 @@ function stealPicture(m) {
   return pic;
 }
 function stealCard(m, H = "h3") {
-  const out = (u, t) => h("a", { class: "cite", href: u, target: "_blank", rel: "noopener noreferrer" }, t), fold = (t, ...k) => h("details", { class: "about" }, h("summary", {}, t), ...k), sub = (t) => h("h4", {}, t);
+  const out = (u, t) => h("a", { class: "cite", href: u, target: "_blank", rel: "noopener noreferrer" }, t), fold = (t, make) => { let done = false; const fill = () => { if (!done) { done = true; box.append(...make().filter(Boolean)); } }, box = h("details", { class: "about", ontoggle: fill }, h("summary", { onclick: fill }, t)); return box; }, sub = (t) => h("h4", {}, t);
   const list = (tag, a, cls = "points") => h(tag, { class: cls }, ...a.map((x) => h("li", {}, x))), u = m.uses, line = (t, x) => h("p", { class: "vs" }, h("b", {}, t + ": "), x);
   return h("article", { class: "steal", id: "idea-" + m.id }, stealPicture(m),
     h("div", { class: "words" }, h("p", { class: "from" }, "Borrowed from " + m.use), h(H, {}, m.name), h("p", {}, m.one), line("Use it for", u.job), line("Best when", u.fit), level(m.level)),
-    fold("How it works", h("p", { class: "gain" }, h("b", {}, "Why it's better: "), m.why), list("ol", m.how), h("dl", { class: "tradeoff" }, ...m.good.map((x) => h("div", { class: "plus" }, h("dt", {}, "Good"), h("dd", {}, x))), ...m.weak.flatMap((x, i) => [h("div", { class: "minus" }, h("dt", {}, "Weak"), h("dd", {}, x)), m.mend[i] && h("div", { class: "mend" }, h("dt", {}, "Fix"), h("dd", {}, m.mend[i]))].filter(Boolean)))),
-    fold("How to use it", h("p", {}, h("b", {}, "Where it goes: "), u.place), sub("In a match"), list("ol", u.match), h("p", { class: "gap" }, h("b", {}, "It replaces: "), m.vs + ".")),
-    fold("When to use it", h("h4", { class: "yes" }, "Use it when"), list("ul", u.yes, "points bullets"), h("h4", { class: "no" }, "Skip it when"), list("ul", u.no, "points bullets"), h("p", { class: "gap" }, h("b", {}, "Past games: "), u.past)),
-    fold("What you need to build it", h("dl", { class: "tech" }, ...[["Motors", u.motors], ["Sensors", u.sensors], ["Tools", u.tools], ["Space on the robot", u.space], ["Hardest part", u.hard]].map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, b)))),
+    fold("How it works", () => [h("p", { class: "gain" }, h("b", {}, "Why it's better: "), m.why), list("ol", m.how), h("dl", { class: "tradeoff" }, ...m.good.map((x) => h("div", { class: "plus" }, h("dt", {}, "Good"), h("dd", {}, x))), ...m.weak.flatMap((x, i) => [h("div", { class: "minus" }, h("dt", {}, "Weak"), h("dd", {}, x)), m.mend[i] && h("div", { class: "mend" }, h("dt", {}, "Fix"), h("dd", {}, m.mend[i]))].filter(Boolean)))]),
+    fold("How to use it", () => [h("p", {}, h("b", {}, "Where it goes: "), u.place), sub("In a match"), list("ol", u.match), h("p", { class: "gap" }, h("b", {}, "It replaces: "), m.vs + ".")]),
+    fold("When to use it", () => [h("h4", { class: "yes" }, "Use it when"), list("ul", u.yes, "points bullets"), h("h4", { class: "no" }, "Skip it when"), list("ul", u.no, "points bullets"), h("p", { class: "gap" }, h("b", {}, "Past games: "), u.past)]),
+    fold("What you need to build it", () => [h("dl", { class: "tech" }, ...[["Motors", u.motors], ["Sensors", u.sensors], ["Tools", u.tools], ["Space on the robot", u.space], ["Hardest part", u.hard]].map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, b)))),
       sub("Parts"), h("ul", { class: "points" }, ...m.parts.map(([a, b, x]) => h("li", {}, h("b", {}, a + ": "), b, " ", x && out(x, "See part")))), sub("Steps"), list("ol", m.build),
-      m.cad.length > 0 && sub("CAD to open"), m.cad.length > 0 && h("ul", { class: "points" }, ...m.cad.map((c) => h("li", {}, out(c.url, c.title), c.needs && ` (${c.needs})`)))),
-    fold("Technical details", h("p", {}, h("b", {}, "Rough numbers. "), "Worked out for a normal FRC robot, not tested."), h("dl", { class: "tech" }, ...m.tech.map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, b)))), h("p", {}, h("b", {}, "Rules and safety: "), m.rules), h("p", {}, h("b", {}, "In FRC so far: "), m.frc.note, " ", m.frc.url && out(m.frc.url, "Source"))),
-    fold("Real uses and sources", h("ul", { class: "points" }, ...m.real.map((x) => h("li", {}, x.text, " ", out(x.url, "Source"))), ...m.sources.filter((x) => !m.real.some((y) => y.url === x.url)).map((x) => h("li", {}, out(x.url, x.title))))));
+      m.cad.length > 0 && sub("CAD to open"), m.cad.length > 0 && h("ul", { class: "points" }, ...m.cad.map((c) => h("li", {}, out(c.url, c.title), c.needs && ` (${c.needs})`)))]),
+    fold("Technical details", () => [h("p", {}, h("b", {}, "Rough numbers. "), "Worked out for a normal FRC robot, not tested."), h("dl", { class: "tech" }, ...m.tech.map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, b)))), h("p", {}, h("b", {}, "Rules and safety: "), m.rules), h("p", {}, h("b", {}, "In FRC so far: "), m.frc.note, " ", m.frc.url && out(m.frc.url, "Source"))]),
+    fold("Real uses and sources", () => [h("ul", { class: "points" }, ...m.real.map((x) => h("li", {}, x.text, " ", out(x.url, "Source"))), ...m.sources.filter((x) => !m.real.some((y) => y.url === x.url)).map((x) => h("li", {}, out(x.url, x.title))))]));
 }
 const stealAnswer = () => h("div", { class: "answer" }, h("h3", {}, "Is anything simpler than a cascade elevator?"), h("p", {}, "Yes, for lifts up to about 4 ft. The folding arm and the Z riser only use pivots, so there are no rails and no lift ropes."), h("p", {}, "The catch: both sway more, and an elbow swings out about 20 in. For a stiff 5 or 6 ft lift, the elevator still wins."));
 function stealSection(g) {
@@ -1460,27 +1471,53 @@ function stepSteal() {
 
 /* ---- Moving drawings. Each scene takes t from 0 (start) to 1 (end) and gives back simple shapes on a 320 x 200 board. ---- */
 const INK = "#22252b", STEEL = "#9aa2af", PALE = "#cfd4dc", RED = "#d6293a", AMBER = "#f0a53a", BLUE = "#3b7dd8", GREEN = "#2f9e6b";
-const n1 = (v) => Math.round(v * 10) / 10, mix = (a, b, t) => a + (b - a) * t, part01 = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
-const S = {
-  box: (x, y, w, h, f = STEEL, r = 2, more = "") => `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(Math.max(0, w))}" height="${n1(Math.max(0, h))}" rx="${r}" fill="${f}" stroke="${INK}" stroke-width="1.5" ${more}/>`,
-  dot: (x, y, r, f = STEEL, more = "") => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${f}" stroke="${INK}" stroke-width="1.5" ${more}/>`,
-  line: (pts, c = INK, w = 3, more = "") => `<polyline points="${pts.map((p) => n1(p[0]) + "," + n1(p[1])).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`,
-  shape: (pts, f = STEEL, more = "") => `<polygon points="${pts.map((p) => n1(p[0]) + "," + n1(p[1])).join(" ")}" fill="${f}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round" ${more}/>`,
-  path: (d, c = INK, w = 3, f = "none", more = "") => `<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`,
-  text: (x, y, t, at = "start", c = INK, size = 11) => `<text x="${n1(x)}" y="${n1(y)}" fill="${c}" font-size="${size}" font-weight="600" text-anchor="${at}" font-family="Inter, system-ui, sans-serif">${t}</text>`,
-  tag: (x, y, tx, ty, t, at = "start") => S.line([[x, y], [tx, ty]], "#6b7280", 1) + S.text(at === "end" ? tx - 3 : tx + 3, ty + 4, t, at),
-  floor: (y = 186) => `<rect x="0" y="${y}" width="320" height="${200 - y}" fill="#d5d9e0"/><line x1="0" y1="${y}" x2="320" y2="${y}" stroke="${INK}" stroke-width="1.5"/>`,
-  arrow: (x1, y1, x2, y2, c = RED) => { const a = Math.atan2(y2 - y1, x2 - x1), p = (d) => [x2 - 8 * Math.cos(a + d), y2 - 8 * Math.sin(a + d)]; return S.line([[x1, y1], [x2, y2]], c, 2.5) + S.line([p(0.5), [x2, y2], p(-0.5)], c, 2.5); },
-  gear: (x, y, r, n, a, f = STEEL, tooth = 4) => { let d = ""; for (let i = 0; i < n * 4; i++) { const q = a + (i / (n * 4)) * Math.PI * 2, k = i % 4 < 2 ? r + tooth : r; d += `${i ? "L" : "M"}${n1(x + k * Math.cos(q))} ${n1(y + k * Math.sin(q))}`; } return `<path d="${d}Z" fill="${f}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`; },
-  wheel: (x, y, r, a, f = STEEL) => S.dot(x, y, r, f) + S.line([[x, y], [x + r * 0.75 * Math.cos(a), y + r * 0.75 * Math.sin(a)]], INK, 2),
+const n1 = (v) => Math.round(v * 100) / 100, mix = (a, b, t) => a + (b - a) * t, part01 = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+/* Every main color has a light side, a dark side and an outline, so flat shapes look round and solid. */
+const PAINT = { [INK]: ["ink", "#4a505d", "#1a1d23", "#0d0f12"], [STEEL]: ["steel", "#c3c9d3", "#7f8897", "#565e6d"], [PALE]: ["pale", "#eceff4", "#bcc3cf", "#8b93a2"], [RED]: ["red", "#f2606d", "#b3172a", "#7d0d1b"], [AMBER]: ["amber", "#ffc873", "#d98617", "#955a0a"], [BLUE]: ["blue", "#6ca6f5", "#2660b3", "#17417f"], [GREEN]: ["green", "#5cc893", "#1f7d52", "#125237"], "#d98c1f": ["ochre", "#eaa744", "#b06c0c", "#6f4204"], "#fff": ["white", "#ffffff", "#eef1f6", "#a7afbd"] };
+const round9 = new Set([RED, AMBER, BLUE, GREEN]);
+const paints = () => {
+  if (document.getElementById("paints")) return;
+  const stop = (o, c, a = 1) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`;
+  document.body.insertAdjacentHTML("beforeend", `<svg id="paints" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.values(PAINT).map(([n, a, b]) => `<linearGradient id="flat-${n}" x1="0" y1="0" x2="0" y2="1">${stop(0, a)}${stop(1, b)}</linearGradient><radialGradient id="ball-${n}" cx="0.36" cy="0.3" r="0.78">${stop(0, "#fff", 1)}${stop(0.16, a)}${stop(1, b)}</radialGradient>`).join("")}<linearGradient id="curve-x">${stop(0, "#000", 0.42)}${stop(0.35, "#fff", 0.22)}${stop(0.65, "#fff", 0.1)}${stop(1, "#000", 0.42)}</linearGradient><linearGradient id="curve-y" x1="0" y1="0" x2="0" y2="1">${stop(0, "#000", 0.42)}${stop(0.35, "#fff", 0.22)}${stop(0.65, "#fff", 0.1)}${stop(1, "#000", 0.42)}</linearGradient></defs></svg>`);
 };
+const fillOf = (f, kind = "flat") => (PAINT[f] ? `url(#${kind}-${PAINT[f][0]})` : f), edgeOf = (f) => (PAINT[f] ? PAINT[f][3] : "#5b6372");
+const shade = (d) => `<g fill="#1b2438" opacity="0.13">${d}</g>`;
+const S = {
+  box: (x, y, w, h, f = STEEL, r = 2, more = "") => { const at = (dx, dy) => `x="${n1(x + dx)}" y="${n1(y + dy)}" width="${n1(Math.max(0, w))}" height="${n1(Math.max(0, h))}" rx="${r}"`; return (PAINT[f] && Math.min(w, h) >= 11 ? shade(`<rect ${at(1, 2.2)}/>`) : "") + `<rect ${at(0, 0)} fill="${fillOf(f)}" stroke="${edgeOf(f)}" stroke-width="1.1" ${more}/>`; },
+  dot: (x, y, r, f = STEEL, more = "") => (PAINT[f] && r >= 9 && f !== PALE ? shade(`<circle cx="${n1(x + 1)}" cy="${n1(y + 2.2)}" r="${n1(r)}"/>`) : "") + `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${fillOf(f, r >= 9 && round9.has(f) ? "ball" : "flat")}" stroke="${edgeOf(f)}" stroke-width="1.1" ${more}/>`,
+  line: (pts, c = INK, w = 3, more = "") => {
+    const p = pts.map((q) => n1(q[0]) + "," + n1(q[1])).join(" "), draw = (col, wide, extra = "") => `<polyline points="${p}" fill="none" stroke="${col}" stroke-width="${n1(wide)}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+    if (w < 5 || !PAINT[c]) return draw(c, w, more);
+    return draw(PAINT[c][3], w + 1.6, more) + draw(PAINT[c][2], w - 0.6) + draw(mixed(c), w * 0.72, `transform="translate(0 ${n1(-w * 0.08)})"`) + draw("#fff", Math.max(0.8, w * 0.16), `opacity="0.45" transform="translate(0 ${n1(-w * 0.22)})"`);
+  },
+  shape: (pts, f = STEEL, more = "") => { const p = pts.map((q) => n1(q[0]) + "," + n1(q[1])).join(" "); return `<polygon points="${p}" fill="${fillOf(f)}" stroke="${edgeOf(f)}" stroke-width="1.1" stroke-linejoin="round" ${more}/>`; },
+  path: (d, c = INK, w = 3, f = "none", more = "") => `<path d="${d}" fill="${fillOf(f)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`,
+  text: (x, y, t, at = "start", c = INK, size = 11) => `<text x="${n1(x)}" y="${n1(y)}" fill="${c}" font-size="${size}" font-weight="600" text-anchor="${at}" font-family="Inter, system-ui, sans-serif">${t}</text>`,
+  tag: (x, y, tx, ty, t, at = "start") => S.line([[x, y], [tx, ty]], "#6b7280", 1) + S.dot(x, y, 1.6, INK) + S.text(at === "end" ? tx - 3 : tx + 3, ty + 4, t, at),
+  floor: (y = 186) => `<rect x="0" y="${y}" width="320" height="${200 - y}" fill="url(#flat-pale)"/><line x1="0" y1="${y}" x2="320" y2="${y}" stroke="#8b93a2" stroke-width="1.3"/>`,
+  arrow: (x1, y1, x2, y2, c = RED) => { const a = Math.atan2(y2 - y1, x2 - x1), p = (d, k = 8.5) => [x2 - k * Math.cos(a + d), y2 - k * Math.sin(a + d)]; return S.line([[x1, y1], p(0, 6)], c, 2.6) + `<polygon points="${[[x2, y2], p(0.52), p(0, 6), p(-0.52)].map((q) => n1(q[0]) + "," + n1(q[1])).join(" ")}" fill="${c}"/>`; },
+  gear: (x, y, r, n, a, f = STEEL, tooth = 4) => {
+    let d = ""; const w = (Math.PI * 2) / n; for (let i = 0; i < n; i++) { const q = a + i * w; [[r, 0], [r, 0.22], [r + tooth, 0.36], [r + tooth, 0.6], [r, 0.74]].forEach(([k, o], m) => { d += `${i || m ? "L" : "M"}${n1(x + k * Math.cos(q + o * w))} ${n1(y + k * Math.sin(q + o * w))}`; }); }
+    let holes = ""; if (r >= 20) for (let i = 0; i < 6; i++) holes += `<circle cx="${n1(x + r * 0.62 * Math.cos(a + i * 1.0472))}" cy="${n1(y + r * 0.62 * Math.sin(a + i * 1.0472))}" r="${n1(r * 0.15)}"/>`;
+    return `<path d="${d}Z" fill="${fillOf(f)}" stroke="${edgeOf(f)}" stroke-width="1.1" stroke-linejoin="round"/>` + (holes ? `<g fill="#1b2438" opacity="0.2">${holes}</g>` : "");
+  },
+  /* A metal pulley or hub with a mark, so you can see it turn. */
+  wheel: (x, y, r, a, f = STEEL) => S.dot(x, y, r, f) + (r >= 14 ? `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r * 0.8)}" fill="none" stroke="#1b2438" stroke-opacity="0.22"/>` : "") + S.line([turn(x, y, r * 0.22, a), turn(x, y, r * 0.78, a)], INK, Math.max(1.8, r * 0.09)) + S.dot(x, y, Math.max(1.4, r * 0.15), INK),
+  /* A rubber tire with a colored middle. */
+  tire: (x, y, r, a, f = STEEL) => {
+    const n = 18, k = (Math.PI * 2 * (r - 1.6)) / n / 2, spin = `transform="rotate(${n1((a * 180) / Math.PI)} ${n1(x)} ${n1(y)})"`; let cut = ""; for (let i = 0; i < 5; i++) { const [cx, cy] = turn(x, y, r * 0.4, i * 1.2566); cut += `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(r * 0.115)}"/>`; }
+    return S.dot(x, y, r, INK) + `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r - 1.6)}" fill="none" stroke="#7b8494" stroke-width="2.2" stroke-dasharray="${n1(k)}" ${spin}/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r * 0.66)}" fill="${fillOf(f)}" stroke="${edgeOf(f)}" stroke-width="1.1"/><g fill="#1b2438" opacity="0.55" ${spin}>${cut}</g>` + S.dot(x, y, r * 0.14, "#fff");
+  },
+};
+/* The middle tone of a color, for bars. */
+const mixed = (c) => { const [, a, b] = PAINT[c], q = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), x = q(a), y = q(b); return `rgb(${x.map((v, i) => Math.round(v * 0.6 + y[i] * 0.4)).join(" ")})`; };
 const turn = (x, y, r, a) => [x + r * Math.cos(a), y + r * Math.sin(a)];
 const SCENES = {};
 const pin = (x, y, r, deg) => turn(x, y, r, (-deg * Math.PI) / 180);
 /* loop: true plays forward and starts again; the others swing back and forth. */
 const sketch = (id, draw, time = 2600, loop = false) => { SCENES[id] = Object.assign(draw, { time, loop }); };
 const note = (t, c = INK) => S.text(10, 18, t, "start", c, 13);
-const coil = (x, y1, y2, n, w, c = AMBER) => { const p = [[x, y1], [x, y1 + 4]], y = y1 + 4, k = (y2 - 4 - y) / (n * 2); for (let i = 0; i < n * 2; i++) p.push([x + (i % 2 ? -w : w), y + k * (i + 0.5)]); return S.line([...p, [x, y2 - 4], [x, y2]], c, 2.5); };
+const coil = (x, y1, y2, n, w, c = AMBER) => { const p = [[x, y1], [x, y1 + 4]], y = y1 + 4, k = (y2 - 4 - y) / (n * 2); for (let i = 0; i < n * 2; i++) p.push([x + (i % 2 ? -w : w), y + k * (i + 0.5)]); const q = [...p, [x, y2 - 4], [x, y2]]; return S.line(q, edgeOf(c), 3.6) + S.line(q, PAINT[c] ? PAINT[c][1] : c, 2); };
 
 sketch("wrap-spring-hold", (t) => {
   const a = part01(t, 0, 0.42), b = part01(t, 0.46, 0.5), c = part01(t, 0.7, 0.76), d = part01(t, 0.76, 1), held = t > 0.46 && t < 0.72;
@@ -1533,7 +1570,7 @@ sketch("face-tooth-quick-joint", (t) => {
   const zig = (x0, dir) => { const p = []; for (let i = 0; i <= 14; i++) p.push([x0 + (i % 2 ? dir : 0), 52 + i * 7]); return p; }, spin = step * 15 - 90;
   return note(t < 0.22 ? "Teeth slide together" : twist ? "Bolt tight: a hard twist can't slip it" : t < 0.56 ? "Tighten one bolt" : t < 0.76 ? "Lift, turn one tooth, drop in" : "Tight again at the new angle")
     + S.box(8, 86, 92, 30, PALE) + S.shape([[98, 52], ...zig(118, 12), [98, 150]], STEEL) + S.shape([...zig(x - 6, 12), [x + 26, 150], [x + 26, 52]], AMBER)
-    + S.box(x + 26, 80, 30, 42, AMBER) + S.line([[x + 56, 86], [x + 84, 72]], "#a8660a", 7) + S.line([[x + 56, 116], [x + 84, 130]], "#a8660a", 7)
+    + S.box(x + 26, 80, 30, 42, AMBER) + S.line([[x + 56, 86], [x + 84, 72]], "#d98c1f", 7) + S.line([[x + 56, 116], [x + 84, 130]], "#d98c1f", 7)
     + S.line([[80, 101], [x + 34 + (1 - tight) * 10, 101]], INK, 5) + S.box(x + 32 + (1 - tight) * 10, 92, 9, 18, INK)
     + (tight > 0.9 ? S.arrow(72, 166, 100, 166, GREEN) + S.arrow(x + 50, 166, x + 22, 166, GREEN) : "")
     + S.dot(287, 74, 29, PALE) + S.gear(287, 74, 23, 24, 0, AMBER, 4) + S.line([[287, 74], turn(287, 74, 21, (spin * Math.PI) / 180)], INK, 4) + S.text(286, 120, "Front view", "middle") + S.text(12, 80, "Arm") + S.text(x + 92 > 300 ? 300 : x + 58, 150, "Claw", "middle");
@@ -1581,7 +1618,7 @@ sketch("level-luffing-arm", (t) => {
   return S.floor(188) + S.box(48, 176, 70, 12, PALE) + S.line([at([-4, -1]), at(Q)], PALE, 9) + S.line([at([-4, -1]), at(Q)], STEEL, 6) + dash(path) + S.line([at(O.map(() => 0)), at(A)], AMBER, 9) + S.line([at(Q), at(B)], BLUE, 6) + S.line([at(B), at(A), p], STEEL, 8)
     + [[0, 0], Q, A, B].map((q) => S.dot(...at(q), 4, "#fff")).join("") + S.line([p, [p[0], p[1] + 8]], INK, 2) + S.dot(p[0], p[1] + 16, 9, RED) + S.text(308, 18, "Dotted line: the tip", "end") + S.text(308, 31, "stays almost level", "end") + S.text(8, 98, "Back tie") + S.text(8, 171, "Post");
 }, 2400);
-const oval = (x, y, rx, ry, deg, f) => `<ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${rx}" ry="${ry}" transform="rotate(${n1(deg)} ${n1(x)} ${n1(y)})" fill="${f}" stroke="${INK}" stroke-width="1.5"/>`;
+const oval = (x, y, rx, ry, deg, f) => `<ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${rx}" ry="${ry}" transform="rotate(${n1(deg)} ${n1(x)} ${n1(y)})" fill="${fillOf(f, "ball")}" stroke="${edgeOf(f)}" stroke-width="1.1"/>`;
 const along = (pts, s) => { const i = Math.min(pts.length - 2, Math.max(0, Math.floor(s))), f = s - i; return [mix(pts[i][0], pts[i + 1][0], f), mix(pts[i][1], pts[i + 1][1], f)]; };
 
 sketch("two-speed-v-belts", (t) => {
@@ -1614,7 +1651,7 @@ sketch("shared-squeeze-fingers", (t) => {
   const y = d.map((v) => 104 + v * pull), A = (y[0] + y[1]) / 2 + 24, B = (y[2] + y[3]) / 2 + 24, M = (A + B) / 2 + 22, finger = (i) => { const k = 1 - 0.5 * d[i], c1 = done[i] ? RED : AMBER; return S.box(X[i] - 7, 78 - 30 * k, 14, 30 * k, c1, 4) + S.box(X[i] - 6, 78 - 30 * k - 21 * k * k, 12, 21 * k * k, c1, 4) + S.line([[X[i], 78], [X[i], y[i]]], INK, 1.8); };
   const p = part01(t, 0.05, 0.4), q = part01(t, 0.4, 0.75), a1 = ((-25 + 48 * p) * Math.PI) / 180, a2 = a1 + (27 * q * Math.PI) / 180, J = [234 + 45 * Math.sin(a1), 126 - 45 * Math.cos(a1)], E = [J[0] + 32 * Math.sin(a2), J[1] - 32 * Math.cos(a2)];
   return note(all ? "All four hold with the same force" : a < 1 ? "One motor pulls every finger" : "Finger 1 stops, the rest keep closing") + S.box(16, 78, 164, 8, PALE) + X.map((x, i) => finger(i)).join("") + S.line([[X[0] - 6, y[0]], [X[1] + 6, y[1]]], STEEL, 7) + S.line([[X[2] - 6, y[2]], [X[3] + 6, y[3]]], STEEL, 7)
-    + S.line([[52, (y[0] + y[1]) / 2], [52, A]], INK, 1.8) + S.line([[144, (y[2] + y[3]) / 2], [144, B]], INK, 1.8) + S.line([[46, A], [150, B]], BLUE, 7) + S.line([[98, (A + B) / 2], [98, M + 6]], INK, 3) + S.dot(98, 190, 10, RED) + S.text(114, 194, "Motor") + S.text(154, 172, "Tilting bars")
+    + S.line([[52, (y[0] + y[1]) / 2], [52, A]], INK, 1.8) + S.line([[144, (y[2] + y[3]) / 2], [144, B]], INK, 1.8) + S.line([[46, A], [150, B]], BLUE, 7) + S.line([[98, (A + B) / 2], [98, M + 6]], INK, 3) + S.box(85, 181, 26, 16, RED, 4) + S.text(114, 194, "Motor") + S.text(160, 176, "Tilting bars")
     + S.box(222, 128, 70, 10, PALE) + S.dot(270, 98, 22, GREEN) + S.line([[234, 128], J], AMBER, 9) + S.line([J, E], "#d98c1f", 8) + S.dot(...J, 4, "#fff") + S.dot(234, 127, 4, "#fff") + S.text(256, 156, "From the side", "middle");
 }, 5000, true);
 
@@ -1632,13 +1669,13 @@ sketch("pinch-disc-drum", (t) => {
 }, 1800, 2);
 
 /* ---- Shooters and feeders ---- */
-const marked = (x, y, r, a, f = AMBER) => S.dot(x, y, r, f) + S.line([turn(x, y, r * 0.85, a), turn(x, y, r * 0.85, a + Math.PI)], INK, 2) + S.dot(...turn(x, y, r * 0.55, a), Math.max(1.6, r * 0.14), INK);
+const marked = (x, y, r, a, f = AMBER) => S.dot(x, y, r, f) + `<g transform="translate(${n1(x)} ${n1(y)}) rotate(${n1((a * 180) / Math.PI)}) scale(${n1(r / 10)})" fill="none" stroke="#6b3d04" stroke-width="1.5" stroke-linecap="round"><path d="M-6.4 -7.2Q0.4 0 -6.4 7.2M6.4 -7.2Q-0.4 0 6.4 7.2"/></g>` + S.dot(...turn(x, y, r * 0.66, a - Math.PI / 2), r * 0.13, INK);
 const dots2 = (pts, c = "#6b7280") => S.line(pts, c, 1.6, 'stroke-dasharray="4 4"');
 
 sketch("three-wheel-thrower", (t) => {
   const k = t < 1 / 3 ? 0 : t < 2 / 3 ? 1 : 2, u = part01(t, k / 3, (k + 1) / 3), C = [84, 108], tag = ["No spin: it flies plain", "Top wheel slower: backspin", "One side faster: it curves"][k];
   const speed = [[1, 1, 1], [0.6, 1.2, 1.2], [1, 1.35, 0.65]][k], spots = [-90, 30, 150];
-  const wheels = spots.map((d, i) => { const q = speed[i], col = q > 1.1 ? AMBER : q < 0.9 ? BLUE : STEEL; let lines = ""; for (let j = 0; j < 5; j++) { const y = -66 + ((j * 9 + t * 260 * q) % 44); lines += `<line x1="-7" y1="${n1(y)}" x2="7" y2="${n1(y)}" stroke="${INK}" stroke-width="1.2"/>`; } return `<g transform="translate(${C[0]} ${C[1]}) rotate(${d + 90})">${S.box(-7, -68, 14, 46, col, 3)}${lines}</g>`; }).join("");
+  const wheels = spots.map((d, i) => { const q = speed[i], col = q > 1.1 ? AMBER : q < 0.9 ? BLUE : STEEL; let lines = ""; for (let j = 0; j < 5; j++) { const y = -66 + ((j * 9 + t * 260 * q) % 44); lines += `<line x1="-7" y1="${n1(y)}" x2="7" y2="${n1(y)}" stroke="${INK}" stroke-width="1.2"/>`; } return `<g transform="translate(${C[0]} ${C[1]}) rotate(${d + 90})">${S.box(-7, -68, 14, 46, col, 3)}${lines}<rect x="-7" y="-68" width="14" height="46" rx="3" fill="url(#curve-y)"/></g>`; }).join("");
   const x = mix(196, 306, u), top = k === 2, y = top ? 112 - 34 * u * u : 100 + (k === 1 ? 20 : 46) * u * u - 14 * u, path = []; for (let i = 0; i <= 12; i++) { const v = i / 12; path.push([mix(196, 306, v), top ? 112 - 34 * v * v : 100 + (k === 1 ? 20 : 46) * v * v - 14 * v]); }
   return note(tag, k ? RED : INK) + S.dot(...C, 25, AMBER) + wheels + S.text(84, 188, "From behind", "middle") + S.box(182, 34, 132, 140, "#fff", 6) + S.text(248, 188, top ? "From above" : "From the side", "middle") + dots2(path) + marked(x, y, 13, k === 0 ? 0.6 : k === 1 ? 0.6 - u * 9 : 0.6 - u * 9)
     + S.box(134, 150, 10, 9, AMBER) + S.text(148, 158, "fast") + S.box(134, 164, 10, 9, BLUE) + S.text(148, 172, "slow");
@@ -1647,7 +1684,7 @@ sketch("three-wheel-thrower", (t) => {
 sketch("tilted-wheel-spiral", (t) => {
   const on = t >= 0.5, u = part01(t, on ? 0.5 : 0, on ? 1 : 0.5), tilt = on ? 12 : 0, x = mix(-44, 344, u), out = Math.max(0, x - 150), y = 104, twist = on ? out * 0.12 + Math.max(0, x - 84) * 0.04 : 0, lean = on ? 0 : out * 0.42;
   let marks = ""; for (let i = -1; i < 7; i++) { const s = ((i * 15 + (on ? twist * 24 : 0)) % 90 + 90) % 90 - 45; marks += `<line x1="${n1(Math.max(-44, s - 7))}" y1="13" x2="${n1(Math.min(44, s + 7))}" y2="-13" stroke="#fff" stroke-width="3"/>`; }
-  const pipe = `<g transform="translate(${n1(x)} ${n1(y + (on ? 0 : out * 0.06))}) rotate(${n1(lean)})">${S.box(-45, -14, 90, 28, BLUE, 3)}${marks}</g>`, wheel = (d, f, dashed) => { let l = ""; for (let i = 0; i < 6; i++) { const a = -34 + ((i * 11.4 + t * 400) % 68); l += `<line x1="${n1(a)}" y1="-8" x2="${n1(a)}" y2="8" stroke="${INK}" stroke-width="1.2"/>`; } return `<g transform="translate(120 104) rotate(${d})" ${dashed ? 'opacity="0.55"' : ""}>${S.box(-36, -9, 72, 18, f, 4)}${l}</g>`; };
+  const pipe = `<g transform="translate(${n1(x)} ${n1(y + (on ? 0 : out * 0.06))}) rotate(${n1(lean)})">${S.box(-45, -14, 90, 28, BLUE, 3)}${marks}<rect x="-45" y="-14" width="90" height="28" rx="3" fill="url(#curve-y)"/></g>`, wheel = (d, f, dashed) => { let l = ""; for (let i = 0; i < 6; i++) { const a = -34 + ((i * 11.4 + t * 400) % 68); l += `<line x1="${n1(a)}" y1="-8" x2="${n1(a)}" y2="8" stroke="${INK}" stroke-width="1.2"/>`; } return `<g transform="translate(120 104) rotate(${d})" ${dashed ? 'opacity="0.55"' : ""}>${S.box(-36, -9, 72, 18, f, 4)}${l}<rect x="-36" y="-9" width="72" height="18" rx="4" fill="url(#curve-x)"/></g>`; };
   return note(on ? "Wheels tilted: it spins and flies straight" : "Wheels straight: it tumbles", on ? INK : RED) + dots2([[8, 104], [312, 104]]) + S.box(4, 84, 62, 5, PALE) + S.box(4, 119, 62, 5, PALE) + wheel(tilt, AMBER, true) + pipe + wheel(-tilt, STEEL, false)
     + S.tag(108, 92, 88, 56, "Top wheel", "end") + S.tag(134, 116, 146, 152, "Bottom wheel") + S.text(10, 188, "From above");
 }, 6500, true);
@@ -1656,7 +1693,7 @@ sketch("staged-wheels", (t) => {
   const two = t >= 0.5, u = part01(t, two ? 0.5 : 0, two ? 1 : 0.5), y = 78, R = 20, r = 13;
   /* The ball's place: slow feed, then half speed after the first wheels, then full speed. */
   const v1 = 90, v2 = two ? 240 : 90, v3 = 480, t1 = 74 / v1, t2 = 62 / v2, s = u * 1.75, x = s < t1 ? 10 + s * v1 : s < t1 + t2 ? 84 + (s - t1) * v2 : 146 + (s - t1 - t2) * v3, hit = s > t1 + t2, since = s - t1 - t2, lost = two ? 0.16 : 0.34, main = hit ? 1 - lost * Math.exp(-since * 2.6) : 1;
-  const pair = (cx, sp, f) => S.wheel(cx, y - r - R + 2, R, -sp, f) + S.wheel(cx, y + r + R - 2, R, sp, f);
+  const pair = (cx, sp, f) => S.tire(cx, y - r - R + 2, R, -sp, f) + S.tire(cx, y + r + R - 2, R, sp, f);
   return note(two ? "Two sets: the main wheels hardly slow" : "One set: the main wheels lose speed", two ? INK : RED) + S.box(4, y + r, 58, 4, PALE) + S.box(4, y - r - 4, 58, 4, PALE) + (two ? pair(84, t * 26, BLUE) : "") + pair(146, t * 52, STEEL) + (x < 336 ? marked(x, y, r, 0.6) : "")
     + (two ? S.text(84, 142, "First set", "middle", BLUE) : "") + S.text(146, 142, "Main set", "middle") + S.text(14, 164, "Main wheel speed") + S.box(14, 170, 292, 14, "#fff", 4) + S.box(14, 170, 292 * main, 14, main < 0.8 ? RED : main < 0.97 ? AMBER : GREEN, 4) + S.text(306, 164, Math.round(main * 100) + "%", "end");
 }, 6000, true);
@@ -1664,7 +1701,7 @@ sketch("staged-wheels", (t) => {
 sketch("spin-pad", (t) => {
   const on = t >= 0.5, u = part01(t, on ? 0.5 : 0, on ? 0.94 : 0.44), y0 = 92, x = mix(6, 330, u), fly = Math.max(0, x - 148), drop = (q, back) => (back ? 0.0007 : 0.0024) * q * q - 0.05 * q, y = y0 + drop(fly, on), path = (back) => { const p = []; for (let i = 0; i <= 14; i++) p.push([148 + i * 12.4, y0 + drop(i * 12.4, back)]); return p; };
   const pad = on ? 0 : -9;
-  return note(on ? "Pad down: it spins and stays up" : "Pad up: no spin, so it drops", on ? INK : RED) + S.box(6, y0 + 14, 44, 4, PALE) + S.box(6, y0 - 18, 44, 4, PALE) + S.wheel(76, y0 - 35, 23, -t * 60, STEEL) + S.wheel(76, y0 + 35, 23, t * 60, STEEL)
+  return note(on ? "Pad down: it spins and stays up" : "Pad up: no spin, so it drops", on ? INK : RED) + S.box(6, y0 + 14, 44, 4, PALE) + S.box(6, y0 - 18, 44, 4, PALE) + S.tire(76, y0 - 35, 23, -t * 60, STEEL) + S.tire(76, y0 + 35, 23, t * 60, STEEL)
     + dots2(path(false), RED) + (on ? dots2(path(true), GREEN) : "") + S.line([[128, 38], [128, 66 + pad]], INK, 3) + S.box(120, 32, 16, 7, STEEL) + S.box(110, 66 + pad, 36, 6, INK) + S.box(110, 72 + pad, 36, 7, RED, 3)
     + marked(x, y, 14, on ? 0.6 - Math.max(0, x - 112) * 0.07 : 0.6) + S.tag(136, 36, 156, 34, "Screw sets the push") + S.tag(118, 76 + pad, 104, 156, "Rubber pad", "end") + S.text(10, 188, "From the side");
 }, 6000, true);
@@ -1673,13 +1710,13 @@ sketch("rail-throw-arm", (t) => {
   const H = [112, 98], L = 66, r0 = 24, R = 24, K = Math.sqrt(1.5), off = 0.52, w = 2.077 / off, th0 = 172, at = (q) => { const a = q * w, r = r0 * Math.cosh(a / K), th = th0 + (a * 180) / Math.PI; const c = pin(...H, r, th), o = pin(0, 0, R + 5, th + 90); return { p: [c[0] + o[0], c[1] + o[1]], r, a, th }; };
   const A = at(Math.min(t, off)), B = at(off - 0.004), E = at(off), v = [(E.p[0] - B.p[0]) / 0.004, (E.p[1] - B.p[1]) / 0.004], gone = Math.max(0, t - off), P = [A.p[0] + v[0] * gone, A.p[1] + v[1] * gone], th = th0 + (t * w * 180) / Math.PI, roll = (q) => -(at(q).th * Math.PI) / 180 + (at(q).r - r0) / R, spin = t < off ? roll(t) : roll(off) + ((roll(off) - roll(off - 0.004)) / 0.004) * gone;
   const tip = pin(...H, L, th), back = pin(...H, 24, th + 180), rail = [pin(...H, 16, th), tip].map((q) => { const o = pin(0, 0, 5, th + 90); return [q[0] + o[0], q[1] + o[1]]; });
-  return note(t < off ? "The disc rolls out along the arm" : "It leaves the tip, spinning") + S.dot(...H, 70, "#e7eaef", 'stroke-dasharray="4 4"') + S.line([back, tip], STEEL, 9) + S.dot(...back, 8, INK) + S.line(rail, RED, 4) + S.dot(...H, 7, INK) + S.dot(...P, R, AMBER) + S.dot(...P, R * 0.6, "#f6c67c") + S.line([turn(...P, R * 0.9, spin), turn(...P, R * 0.2, spin)], INK, 3) + S.text(10, 188, "From above") + S.box(222, 26, 10, 5, RED) + S.text(236, 32, "Rubber edge");
+  return note(t < off ? "The disc rolls out along the arm" : "It leaves the tip, spinning") + S.dot(...H, 70, "#e7eaef", 'stroke-dasharray="4 4"') + S.line([back, tip], STEEL, 9) + S.dot(...back, 8, INK) + S.line(rail, RED, 4) + S.dot(...H, 7, INK) + S.dot(...P, R, "url(#flat-amber)") + S.dot(...P, R * 0.62, "#ffd691") + S.line([turn(...P, R * 0.9, spin), turn(...P, R * 0.2, spin)], INK, 3) + S.text(10, 188, "From above") + S.box(222, 26, 10, 5, RED) + S.text(236, 32, "Rubber edge");
 }, 4200, true);
 
 sketch("let-off-launcher", (t) => {
   const pull = part01(t, 0, 0.5), shot = part01(t, 0.68, 0.76), d = pull * (1 - shot), held = t >= 0.5 && t < 0.68, x0 = 106, X = x0 - 74 * d, tipX = 112 - 9 * d, dy = 10 * d, fly = Math.max(0, t - 0.75) * 1300, ballX = t < 0.76 ? X + 15 : X + 15 + fly;
   const force = (q) => (q < 0.3 ? q / 0.3 : q < 0.72 ? 1 : 1 - 0.75 * part01(q, 0.72, 0.95)), gx = (q) => 214 + q * 92, gy = (f) => 150 - f * 62, line = []; for (let i = 0; i <= 30; i++) line.push([gx(i / 30), gy(force(i / 30))]);
-  const cam = (y, s) => `<g transform="translate(${n1(tipX)} ${n1(y)}) rotate(${n1(s * d * 200)})"><ellipse cx="0" cy="${4 * s}" rx="10" ry="14" fill="${BLUE}" stroke="${INK}" stroke-width="1.5"/></g>` + S.dot(tipX, y, 3, INK), up = 48 + dy, low = 160 - dy;
+  const cam = (y, s) => `<g transform="translate(${n1(tipX)} ${n1(y)}) rotate(${n1(s * d * 200)})"><ellipse cx="0" cy="${4 * s}" rx="10" ry="14" fill="${fillOf(BLUE)}" stroke="${edgeOf(BLUE)}" stroke-width="1.1"/></g>` + S.dot(tipX, y, 3, INK), up = 48 + dy, low = 160 - dy;
   return note(t < 0.5 ? "The winch pulls it back" : held ? "Easy to hold: only a quarter of the pull" : t < 0.8 ? "Release!" : "Ready to wind again", held ? RED : INK) + S.box(14, 112, 134, 5, PALE) + S.path(`M146 84Q132 62 ${n1(tipX)} ${n1(up)}`, STEEL, 7) + S.path(`M146 124Q132 146 ${n1(tipX)} ${n1(low)}`, STEEL, 7) + S.box(140, 78, 13, 14, INK) + S.box(140, 116, 13, 14, INK)
     + S.line([[tipX - 8, up], [X, 104], [tipX - 8, low]], INK, 2) + cam(up, 1) + cam(low, -1) + S.box(X - 5, 96, 9, 16, STEEL) + (ballX < 206 ? S.dot(ballX, 104, 11, AMBER) : "") + (held ? S.shape([[X - 15, 122], [X - 3, 112], [X - 3, 126]], RED) : "")
     + S.box(206, 34, 108, 126, "#fff", 6) + S.text(260, 50, "Pull needed", "middle") + S.line([[214, 62], [214, 150], [308, 150]], INK, 1.5) + dots2([[214, 150], [gx(1), gy(1.4)]], RED) + S.line(line, BLUE, 3) + S.dot(gx(d), gy(force(d)), 5, held ? RED : BLUE) + S.text(260, 174, "How far back", "middle") + S.text(10, 188, "Cams and cord, from above");
@@ -1706,14 +1743,14 @@ sketch("even-push-magazine", (t) => {
 sketch("one-at-a-time-gate", (t) => {
   const tip = part01(t, 0.14, 0.26) - part01(t, 0.6, 0.72), y = 128, r = 19, P = [171, 56], a = mix(-26, 26, tip), bodyX = 169, leave = part01(t, 0.24, 0.62), up = part01(t, 0.68, 0.94);
   const arm = (side) => { const root = pin(...P, 21, side > 0 ? a : 180 + a); return { root, foot: [root[0], root[1] + 55] }; }, front = arm(1), back = arm(-1), gap = 2 * r + 1, first = bodyX + leave * 190, xs = [first, bodyX - gap + up * gap, bodyX - 2 * gap + up * gap, bodyX - 3 * gap + up * gap, bodyX - 4 * gap + up * gap, bodyX - 5 * gap + up * gap];
-  const holdFront = tip < 0.5; let dots = ""; for (let i = 0; i < 16; i++) dots += S.dot(((i * 22 + t * 176) % 340) - 8, 154, 3, INK);
+  const holdFront = tip < 0.5; let dots = ""; for (let i = 0; i < 16; i++) dots += S.dot(((i * 22 + t * 176) % 352) - 14, 154, 3, INK);
   return note(holdFront ? "Front finger down: all wait" : "Back finger down: only one can go", holdFront ? INK : RED) + S.box(-4, 148, 328, 12, PALE) + dots + xs.map((x, i) => S.dot(x, y, r, i ? AMBER : GREEN)).join("") + S.line([back.root, front.root], STEEL, 9) + S.line([back.root, back.foot], holdFront ? STEEL : RED, 7) + S.line([front.root, front.foot], holdFront ? RED : STEEL, 7) + S.dot(...P, 6, INK) + S.text(171, 38, "Rocker", "middle") + S.text(front.root[0] + 10, front.root[1] + 16, "Front") + S.text(back.root[0] - 10, back.root[1] + 16, "Back", "end") + S.text(10, 184, "Belt keeps running") + S.arrow(270, 178, 304, 178, INK);
 }, 4200, true);
 
 sketch("trip-edge", (t) => {
   const x = mix(70, 200, t), bump = [150, 172], edge = x + 26, over = part01(edge, bump[0] - 4, bump[0] + 14) - part01(edge, bump[1] + 22, bump[1] + 30), deg = over * 66, hinge = [x + 26, 142], tip = turn(...hinge, 40, Math.PI / 2 + (deg * Math.PI) / 180), hit = over > 0.05;
   return note(hit ? "It hits, and only the edge folds" : edge < bump[0] ? "Edge down, collecting" : "Springs flip it back down", hit ? RED : INK) + S.floor(186) + S.shape([[bump[0], 186], [bump[0] + 5, 168], [bump[1] - 5, 168], [bump[1], 186]], AMBER)
-    + S.box(x - 92, 92, 106, 62, PALE, 4) + S.wheel(x - 72, 172, 13, x / 13, STEEL) + S.line([[x + 6, 108], [x + 26, 100], [x + 26, 142]], STEEL, 7) + S.line([hinge, tip], hit ? RED : BLUE, 7) + S.dot(...hinge, 5, INK) + S.path(`M${n1(x + 26)} 128q${n1(-14 - over * 5)} 8 ${n1(-4 - over * 8)} ${n1(26 - over * 6)}`, AMBER, 3) + S.text(x + 34, 112, "Stiff plate") + S.text(x + 34, 146, hit ? "Folds" : "Edge", "start", hit ? RED : BLUE) + S.arrow(x - 60, 80, x - 24, 80, INK);
+    + S.box(x - 92, 92, 106, 62, PALE, 4) + S.tire(x - 72, 172, 13, x / 13, STEEL) + S.line([[x + 6, 108], [x + 26, 100], [x + 26, 142]], STEEL, 7) + S.line([hinge, tip], hit ? RED : BLUE, 7) + S.dot(...hinge, 5, INK) + S.path(`M${n1(x + 26)} 128q${n1(-14 - over * 5)} 8 ${n1(-4 - over * 8)} ${n1(26 - over * 6)}`, AMBER, 3) + S.text(x + 34, 112, "Stiff plate") + S.text(x + 34, 146, hit ? "Folds" : "Edge", "start", hit ? RED : BLUE) + S.arrow(x - 60, 80, x - 24, 80, INK);
 }, 4600, true);
 
 sketch("ball-clutch", (t) => {
@@ -1721,7 +1758,7 @@ sketch("ball-clutch", (t) => {
   let top = "M186 74H306V104", pins = ""; const notch = []; for (let i = 5; i >= -2; i--) { const x = 200 + i * 28 - shift; if (x > 192 && x < 300) notch.push(x); }
   notch.sort((p, q) => q - p).forEach((x) => { top += `H${n1(x + 8)}L${n1(x)} 95L${n1(x - 8)} 104`; }); top += "H186Z";
   for (let i = 0; i < 4; i++) { const x = 200 + i * 28; pins += coil(x, 113 + lift * 8, 142, 3, 5) + S.dot(x, 105 + lift * 8, 7, RED); }
-  return note(t < 0.34 ? "Normal: it turns as one piece" : push < 1 ? "A hit! The balls pop out" : t < 0.72 ? "They drop into the next pockets" : "Back to work", push > 0 && push < 1 ? RED : INK) + S.line([P, E], STEEL, 13) + S.dot(...E, 9, BLUE) + S.gear(...P, 24, 16, (-motor * Math.PI) / 180, PALE) + S.dot(...P, 13, RED) + S.dot(...P, 4, INK) + (push > 0 && push < 1 ? S.arrow(E[0] + 6, E[1] - 44, E[0] + 4, E[1] - 14) : "") + S.text(26, 172, "Motor's gear") + S.text(E[0] + 13, E[1] + 4, "Arm")
+  return note(t < 0.34 ? "Normal: it turns as one piece" : push < 1 ? "A hit! The balls pop out" : t < 0.72 ? "They drop into the next pockets" : "Back to work", push > 0 && push < 1 ? RED : INK) + S.line([P, E], STEEL, 13) + S.dot(...E, 9, BLUE) + S.gear(...P, 24, 16, (-motor * Math.PI) / 180, PALE) + S.dot(...P, 13, "url(#flat-red)") + S.dot(...P, 4, INK) + (push > 0 && push < 1 ? S.arrow(E[0] + 6, E[1] - 44, E[0] + 4, E[1] - 14) : "") + S.text(26, 172, "Motor's gear") + S.text(E[0] + 13, E[1] + 4, "Arm")
     + S.path(top, INK, 1.5, STEEL) + S.box(186, 112 + 0, 120, 34, "none", 2) + pins + S.box(186, 142, 120, 8, PALE) + S.text(246, 66, "Arm's plate", "middle") + S.text(246, 166, "Motor's plate", "middle") + S.text(246, 188, "Up close", "middle");
 }, 6000, true);
 
