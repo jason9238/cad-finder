@@ -196,15 +196,6 @@ ol.points { padding-left: 1.25rem; }
 .overview p { color: #c9ccd4; max-width: 75ch; }
 .overview .sum { font-size: 1.1rem; color: var(--text); }
 .overview .note { font-size: 0.875rem; color: var(--muted); }
-.mechs { display: grid; gap: 1.5rem; }
-.mech dl { display: grid; gap: 0.35rem; margin: 0; }
-.mech dl > div { display: grid; grid-template-columns: 3.25rem 1fr; gap: 0.5rem; }
-.mech dt { font-weight: 640; font-size: 0.9375rem; }
-.mech dd { margin: 0; color: #c9ccd4; max-width: 70ch; overflow-wrap: break-word; }
-.mech .plus dt { color: #7ad69a; }
-.mech .minus dt { color: #f0a58f; }
-.mech .mend dt { color: var(--accent-text); }
-@media (max-width: 30rem) { .mech dl > div { grid-template-columns: 2.75rem 1fr; } }
 .lead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
 #tray { position: fixed; z-index: 6; left: 50%; bottom: calc(var(--tabs) + env(safe-area-inset-bottom) + 0.75rem); transform: translateX(-50%); display: flex; align-items: center; gap: 0.5rem; width: max-content; max-width: calc(100vw - 1.5rem); padding: 0.5rem 0.5rem 0.5rem 1rem; border-radius: var(--radius); background: #303237; box-shadow: 0 8px 30px #000a; }
 #tray span { font-size: 0.9rem; font-weight: 560; }
@@ -333,7 +324,9 @@ body:has(#bar.on):has(#tray:not([hidden])) #toast { bottom: calc(var(--tabs) + e
 .about p { max-width: 68ch; font-size: 0.95rem; color: #c9ccd4; }
 .about p + p { margin-top: 0.35rem; }
 .about p b { color: var(--text); font-weight: 600; }
-.abouttype { display: grid; justify-items: start; }
+.abouttype { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.abouttype button { min-height: 2.5rem; padding: 0 0.9rem; font-size: 0.875rem; font-weight: 600; }
+@media (pointer: coarse) { .abouttype button { min-height: 2.75rem; } }
 #v-info { display: grid; gap: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
 #v-info[hidden] { display: none; }
 @media (min-width: 40rem) { #viewer:not(.open) .shot { height: min(40rem, 68dvh); } }
@@ -639,32 +632,56 @@ body:has(#bar.on):has(#tray:not([hidden])) #toast { bottom: calc(var(--tabs) + e
 .tested.ok b { color: var(--gold); }
 .tested.bad b { color: #f0a58f; }
 @media (hover: hover) { .alts a:hover, .crumbs9 a:hover { background: #1c1e22; } .look9:hover { filter: none; background: #26282e; } }
-.mech .why9 { display: block; margin-top: 0.2rem; font-size: 0.925rem; color: var(--muted); }
-:is(.why9, .bad9) i { font-style: normal; font-weight: 600; color: #c9ccd4; }
-.deep9 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
-.deep9 section { display: block; min-width: 0; }
-.deep9 h3 { margin-bottom: 0.5rem; font-size: 1.05rem; font-weight: 640; letter-spacing: -0.02em; color: var(--text); }
-.deep9 :is(p, li, dd) { max-width: 62ch; color: #c9ccd4; font-size: 0.95rem; line-height: 1.5; }
-.deep9 ol { margin: 0; padding-left: 1.3rem; }
-.deep9 li + li { margin-top: 0.35rem; }
-.deep9 .facts9 { display: block; margin: 0; }
-.deep9 .facts9 > div { display: block; margin: 0; padding: 0.45rem 0; border-top: 1px solid #26282e; }
-.deep9 .facts9 > div:first-child { padding-top: 0; border-top: 0; }
-.facts9 dt { font-size: 0.95rem; font-weight: 600; color: var(--text); }
-.facts9 dd { margin: 0; }
-.deep9 .button { margin-top: 0.75rem; }
-.bad9 ul { margin: 0; padding: 0; list-style: none; }
-.deep9 .bad9 li + li { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #26282e; }
-.bad9 li b { display: block; font-weight: 640; color: #f0a58f; }
-.deep9 .bad9 p + p { margin-top: 0.1rem; }
-.bad9 .fix9 i { color: #8fc7ff; }
-.if9 { display: grid; gap: 1rem; min-width: 0; }
-.deep9 .yes9 h3 { color: #7ad69a; }
-.deep9 .skip9 h3 { color: #f0a58f; }
-.about .deep9 { margin-top: 1rem; }
-.mech .more9 { margin-top: 0.15rem; }
-.mech .more9 > .deep9 { margin: 0.25rem 0 0.75rem; }
-@media (min-width: 52rem) { .deep9 { display: block; columns: 2; column-gap: 2.5rem; } .deep9 > * { break-inside: avoid; padding-bottom: 1.75rem; } .deep9 > .if9 { padding-bottom: 0; } }
+.spec9 { display: grid; grid-template-columns: minmax(0, 1fr); }
+.spec9 > section { display: block; min-width: 0; padding: 1.35rem 0; border-top: 1px solid var(--line); }
+.spec9 h3 { margin-bottom: 0.75rem; font-size: 1.0625rem; font-weight: 640; letter-spacing: -0.02em; color: var(--text); }
+.spec9 :is(p, li, dd, td) { max-width: 65ch; color: #c9ccd4; font-size: 0.9375rem; line-height: 1.5; }
+.spec9 .small9 { margin-top: 0.35rem; font-size: 0.875rem; color: var(--muted); }
+.spec9 dl { display: grid; gap: 0; margin: 0; }
+.spec9 .top9s { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1rem; padding: 0.35rem 0 1.25rem; }
+.spec9 .top9s dt { font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
+.spec9 .top9s dd { margin: 0.1rem 0 0; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.015em; color: var(--text); }
+.spec9 ol { margin: 0; padding: 0; list-style: none; counter-reset: s9; }
+.spec9 li { position: relative; padding-left: 1.75rem; counter-increment: s9; }
+.spec9 li::before { content: counter(s9); position: absolute; left: 0; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+.spec9 li + li { margin-top: 0.5rem; }
+.trio9 { display: grid; gap: 1.1rem; margin-top: 1.1rem; }
+.spec9 h4 { margin: 0 0 0.2rem; font-size: 0.875rem; font-weight: 640; color: var(--text); }
+.spec9 .plus9 h4 { color: #7ad69a; }
+.spec9 .minus9 h4 { color: #f0a58f; }
+.spec9 .pairs9 > div { display: grid; gap: 0.1rem; padding: 0.65rem 0; border-top: 1px solid #24262b; }
+.spec9 .pairs9 > div:first-child { padding-top: 0; border-top: 0; }
+.spec9 .pairs9 > div:last-child { padding-bottom: 0; }
+.spec9 .pairs9 dt { font-size: 0.9375rem; font-weight: 600; color: var(--text); }
+.spec9 .pairs9 dd { margin: 0; }
+.spec9 .button { margin-top: 1rem; }
+.spec9 table { display: block; width: 100%; border-collapse: collapse; }
+.spec9 thead { display: none; }
+.spec9 :is(tbody, tr, td) { display: block; padding: 0; }
+.spec9 tr + tr { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #24262b; }
+.spec9 td:first-child { font-weight: 600; color: var(--text); }
+.spec9 td + td { margin-top: 0.2rem; }
+.spec9 td[data-t]:not([data-t=""])::before { content: attr(data-t) ": "; color: var(--muted); }
+.mechs9 { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; border-radius: var(--radius); background: #0e0f11; }
+.mechs9 button { flex: 1 1 auto; min-height: 2.75rem; padding: 0 0.9rem; font-size: 0.9375rem; font-weight: 600; color: var(--muted); background: none; }
+.mechs9 [aria-pressed="true"] { color: var(--text); background: #303237; }
+.overview .name9 { font-size: 1.2rem; }
+.head9 { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.head9 button { flex: none; padding: 0 1rem; }
+.head9 h2 { margin-top: 0.5rem; }
+@media (hover: hover) { .mechs9 button:hover { color: var(--text); } }
+@media (min-width: 52rem) {
+  .spec9 > section { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; }
+  .spec9 h3 { margin: 0; }
+  .trio9 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+  .spec9 .pairs9 > div { grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; }
+  .spec9 table { display: table; table-layout: fixed; }
+  .spec9 thead { display: table-header-group; } .spec9 tbody { display: table-row-group; } .spec9 tr { display: table-row; } .spec9 td { display: table-cell; }
+  .spec9 th { padding: 0 1.25rem 0.5rem 0; text-align: left; font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
+  .spec9 td { padding: 0.7rem 1.25rem 0.7rem 0; vertical-align: top; border-top: 1px solid #24262b; }
+  .spec9 tr:last-child td { padding-bottom: 0; }
+  .spec9 td[data-t]:not([data-t=""])::before { content: none; }
+}
 .versus ~ .pick9 { margin: 1.25rem 0; }
 .pick9 .verdict9 { max-width: 75ch; color: #c9ccd4; line-height: 1.5; }
 .verdict9 b { display: block; font-size: 1.35rem; font-weight: 660; letter-spacing: -0.03em; line-height: 1.3; color: #7ad69a; }
@@ -967,29 +984,39 @@ function overview(r) {
 }
 const host = (u) => new URL(u).hostname.replace(/^www\./, "");
 const cite = (u) => u && h("a", { class: "cite", href: u, target: "_blank", rel: "noopener noreferrer" }, "Source: " + host(u));
-/* This CAD's own notes, each with why it matters, why it happens and how to check for it. */
-const mechBox = (m, title, r) => {
-  const g = whyGood(m.k, r, m.good), w = whyWeak(m.k, r, m.weak), also = (label, t) => t && h("span", { class: "why9" }, label && h("i", {}, label + " "), dual(t));
-  return h("section", { class: "mech" }, title && h("h3", {}, title), h("p", {}, m.how), h("dl", {},
-    h("div", { class: "plus" }, h("dt", {}, "Good"), h("dd", {}, m.good, " ", cite(m.goodAt), g && also("", g[2]))),
-    h("div", { class: "minus" }, h("dt", {}, "Weak"), h("dd", {}, m.weak, w && also("Why:", w[2]), w && also("Check:", w[3]))),
-    h("div", { class: "mend" }, h("dt", {}, "Fix"), h("dd", {}, m.fix, " ", cite(m.weakAt)))),
-  m.k && DEEP[deepKey(m.k, r)] && deepFold("How it works and what to watch for", () => [deepBox(deepKey(m.k, r))]));
+/* A CAD's own notes, each with why it matters, why it happens and how to check for it. */
+const ownNotes = (m, title, r) => {
+  const g = whyGood(m.k, r, m.good), w = whyWeak(m.k, r, m.weak), at = (t, u) => (u ? h("span", {}, t, " ", cite(u)) : t);
+  return [title, m.how, [at(m.good, m.goodAt), g && dual(g[2])], [m.weak, w && dual(w[2])], [at(m.fix, m.weakAt), w && "To check: " + dual(w[3])[0].toLowerCase() + dual(w[3]).slice(1)]];
 };
+/* Details. A robot has one button per mechanism, and shows one at a time. */
 function overviewBox(r) {
-  const o = overview(r), one = r.g !== "Whole robots";
-  return h("div", { class: "overview" },
-    h("div", { class: "lead" }, h("h2", {}, one ? "AI overview" : "AI overview of each mechanism"), o.level > 0 && level(o.level)),
-    o.mechs.length > 0 ? h("div", { class: "mechs" }, ...o.mechs.map((m) => mechBox(m, one ? "This CAD" : m.name, r))) : h("p", {}, r.s === "Robot cart" ? "This is a cart for moving a robot, so there's no mechanism to look at." : "The picture doesn't show a clear mechanism."),
-    one && deepBox(deepKey("", r)),
-    o.also.length > 0 && h("p", {}, `It also has: ${join(o.also.map(([, t]) => low(t)))}.`),
-    o.mechs.length > 0 && h("p", { class: "note" }, "Written by AI from this CAD's picture. The numbers are rough ones for a normal robot, so test before you trust them."));
+  const o = overview(r), one = r.g !== "Whole robots", box = h("div", { class: "overview" }), sheet = (m) => (one ? specSheet(deepKey("", r), m && ownNotes(m, "This CAD", r), o.level, DEEPM[r.s]) : specSheet(deepKey(m.k, r), ownNotes(m, "On this robot", r)));
+  const note = h("p", { class: "note" }, "Written by AI from this CAD's picture. The numbers are rough ones for a normal robot, so test before you trust them.");
+  if (!o.mechs.length) box.append(h("p", {}, r.s === "Robot cart" ? "This is a cart for moving a robot, so there's no mechanism to look at." : "The picture doesn't show a clear mechanism."), one && DEEP[deepKey("", r)] ? sheet() : "");
+  else {
+    let now = sheet(o.mechs[0]);
+    const tabs = o.mechs.length > 1 ? h("div", { class: "mechs9", role: "group", "aria-label": "Mechanism" }, ...o.mechs.map((m, i) => h("button", { type: "button", "aria-pressed": String(!i), onclick: (e) => {
+      const next = sheet(m); now.replaceWith(next); now = next; tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+      if (box.getBoundingClientRect().top < 0) box.scrollIntoView();
+    } }, m.name))) : !one && h("h3", { class: "name9" }, o.mechs[0].name);
+    if (tabs) box.append(tabs); box.append(now);
+  }
+  if (o.also.length) box.append(h("p", {}, `It also has: ${join(o.also.map(([, t]) => low(t)))}.`));
+  if (o.mechs.length) box.append(note);
+  return box;
 }
 
-/* One type of mechanism: how hard it is, with the rest folded away. */
+/* One type of mechanism: how hard it is, and a button that opens its spec sheet. */
 function aboutType(s, how) {
   const t = TRADE[s]; if (!t && !how) return null;
-  return h("div", { class: "abouttype" }, t && level(t[0]), deepFold("Details", () => [how && h("p", {}, how), t && h("p", {}, h("b", {}, "Good: "), t[1]), t && h("p", {}, h("b", {}, "Weak: "), t[2]), t && h("p", {}, h("b", {}, "Fix: "), t[3]), deepBox(DEEPT[s])]));
+  return h("div", { class: "abouttype" }, t && level(t[0]), h("button", { type: "button", "aria-label": "Details: " + s, onclick: () => typeView(s) }, "Details"));
+}
+const typeSheet = (s) => { const t = TRADE[s], full = (x) => x + (/[.!?]$/.test(x) ? "" : "."); return h("div", { class: "overview" }, specSheet(DEEPT[s], t && ["In short", HOW[s] || "", [full(t[1])], [full(t[2])], [full(t[3])]], t?.[0], DEEPM[s]), h("p", { class: "note" }, "Written by AI. The numbers are rough ones for a normal robot, so test before you trust them.")); };
+function typeView(s) {
+  viewer.classList.add("open"); viewer.onkeydown = null;
+  viewer.replaceChildren(h("div", { class: "sheet" }, h("div", { class: "head9" }, h("h2", { id: "v-title" }, s), h("button", { type: "button", onclick: () => viewer.close() }, "Close")), typeSheet(s)));
+  if (!viewer.open) viewer.showModal(); viewer.scrollTop = 0;
 }
 
 /* Compare: up to three CADs side by side. */
@@ -2911,7 +2938,7 @@ const WEAK9 = [
   ["scrape", /scrape|snag|\bsnag|catch on the (floor|ramp|carpet|edge|field)|(near|close to|just above|touch(es)?) the (floor|carpet)|rides (very )?low|floor gap/, "Low parts touch first on ramps, bumps and carpet edges.", "Push the robot slowly over every bump and ramp the field has, and listen for scraping."],
   ["height", /tall at all times|always (up|tall)|adds height|height and weight|fits? under|stays? up (all|the whole)|upright all match|too tall/, "Some fields have low bars or chains, so a tall robot has to go the long way round.", "Measure the full height with bumpers on, and compare it with the lowest thing on the field."],
   ["bend", /\bbends?\b|\bsways?\b|\bwobbl|\bshakes?\b|\bflex|\bsags?\b|\bbounces?\b(?!.*\bout\b)|\btwists?\b(?!.*(wire|cable))|only held at (one|the)|bow in|vibrat|rattl|bulge/, BENDWHY, BENDCHECK],
-  ["lopsided", /(weight|heav|pulls|hangs|sits|it's).*(on|to|off|from) one side|heavier on one|one side .*tilts|leaves the robot uneven|off to one side/, "A part on one side pulls the whole robot that way when it speeds up, stops or hangs.", "Weigh each corner of the robot. Move the battery until left and right are close."],
+  ["lopsided", /^(?!.*(crooked|tight grip|of the shaft)).*((weight|heav|pulls|hangs|sits|it's).*(on|to|off|from) one side|heavier on one|one side .*tilts|leaves the robot uneven|off to one side)/, "A part on one side pulls the whole robot that way when it speeds up, stops or hangs.", "Weigh each corner of the robot. Move the battery until left and right are close."],
   ["tip", /up high|high up|(is|sits|very|too) high (on|above|up)|top.heavy|top is heavy|tip(s|ping)? (over|more|easily|forward)|easier to tip|robot tip|nose|front.heavy|weight (is|sits|moves|goes|stays|hangs)? ?(well |far |very |also )?(outside|high|up|at the (top|highest|front|end))|weight .*(highest|top)|heavy (in|at) (the )?(front|end|top|back|far)|off balance|unbalanced|the balance|\bvery tall|\bit's tall\b(?!.*in the way)|\bis tall\b|a tall robot|robot very tall|tall tower raises|tall shooter can rock|add weight (in|at) (the )?front|(motor|weight) at the (tip|top|end)|motors at the top|far out in front|right at the tip/, "The higher or further out the weight is, the easier the robot tips when it stops, turns or gets hit.", "Raise or extend everything, then push the robot by hand at the top. No wheel should lift easily."],
   ["crack", /\bcracks?\b|\bsnap\b|shatter|brittle|printed .*break|wood splits?|can break\b|parts to break/, "Thin, stiff or printed parts break suddenly, often at a corner or a bolt hole.", "Look for white lines or small cracks around each bolt after every match, and carry a spare."],
   ["slop", /\bslop|adds play|more play|\bplay\b|slack|loosen|work loose/, "Small gaps in each joint add up, and the far end moves much more than the joint does.", "Hold the base still and wiggle the far end. If it moves more than {1 cm|0.4 in}, find the loose joint."],
@@ -2950,7 +2977,8 @@ const GOOD9 = [
   ["swap", /\bswap|\bspares?\b|comes? (off|out|apart) (easily|fast|quick|with|from|in|without|as)|lifts? (out|off) (easily|in|as)|(in|as) one piece|unbolt|easy to (fix|repair|reach|change|replace|remove|take|get|service|clean|check)|\brepairs?\b|in minutes|easy access|quick(ly)? to (fix|repair|change|replace|swap)|you can reach|swap out/, "Matches can be only minutes apart, so parts you can change quickly keep you playing."],
   ["motorlow", /(motors?|gearbox|drive parts) .*(at the (bottom|base)|(sit|sits|stay|stays|is|are|hangs) (low|down|below|near)|in the base|at the pivot|near the (post|pivot|base|lift))|no motor has to ride|off the arm|(light|lighter) (arm|end|carriage|tool|head)\b|(part|arm|end|head|tool|carriage|tip|wrist) .*(is |stays |so it's )light(er)?\b|keeps? the (tip|end|arm|head) light|less (weight|mass) (to|on|up|moves|at)|easy to (lift|swing)/, "Less moving weight means it starts and stops faster, and puts less strain on the gearbox."],
   ["whiledrive", /while (it |the robot )?(is )?(still )?(driv(es|ing)|mov(es|ing)|collects?|the intake)|without turning|keeps? aiming|aims? (in )?any|(face|shoot)s? (in )?any (direction|way)|perfect aim|shoots? from anywhere|from anywhere|turns? 640/, "Not having to stop or line up saves time on every cycle, and makes the robot harder to defend."],
-  ["pickup", /full(-| )width(?! shooter)|(full|whole) width|\bcollects?\b(?! and shoot)|picks? (up(?! spin)|them)|room for error|\bpickup\b|\bgrabs?\b(?! it\.)|gathers?|sweeps?|scoops?|takes? in\b|pulls? (them|it|a|pieces|balls|pipes|rings|cubes|cones|the pipe|the cage)( \w+)? in\b|wide (mouth|front|intake|tray|guides)|(accepts?|catch(es)?|loads?|load) .*angle|catches (it|pipes|balls|rings|pieces) easily/, "A wider or surer pickup means the driver doesn't have to line up perfectly, so each trip is faster."],
+  ["hookon", /^(cage|chainclimb|ladder)\|.*(pull the cage|guides|catch|to touch)/, "An easy grab saves seconds at the end of the match, when drivers are rushed."],
+  ["pickup", /^(?!.*(width shoots|hold it over)).*(full(-| )width(?! shooter)|(full|whole) width|\bcollects?\b(?! and shoot)|picks? (up(?! spin)|them)|room for error|\bpickup\b|\bgrabs?\b(?! it\.)|gathers?|sweeps?|scoops?|takes? in\b|pulls? (them|it|a|pieces|balls|pipes|rings|cubes|cones|the pipe|the cage)( \w+)? in\b|wide (mouth|front|intake|tray|guides)|(accepts?|catch(es)?|loads?|load) .*angle|catches (it|pipes|balls|rings|pieces) easily)/, "A wider or surer pickup means the driver doesn't have to line up perfectly, so each trip is faster."],
   ["angles", /(?:at|covers|from|for|to|try|reaches|over|score|both) (any|every|different|several|many|all) (heights?|angles?|distances?|levels?|places|goals?)|change(s)? (the |its )?angle|both close and far|short and long|high and low goals|up low and score high|height and angle|different goals|flat or (upright|stand)/, "More ways to score means defenders can't stop you by blocking one spot."],
   ["low", /hard(er)? to tip|won't tip|balanc(ed|es)\b(?! the rollers)|keeps? the (weight|robot) (low|steady|level|balanced|down)|weight (is |stays |sits )?(low|down|in the middle|near the (middle|floor))|low weight|\blow (robot|frame|base|body)|sits? (very )?low\b|very low\b|it's low\b|stays? low\b|folded low|steady robot|robot (is |stays |very )?(steady|low)|low and (wide|steady|flat|strong|light|safe)|parts are in the middle|middle of the robot|near the center\b|steadiest spot|(middle|center) spot keeps/, "Low, central weight lets the robot speed up, stop and turn hard without tipping."],
   ["level", /\b(stays?|keeps?|rises?|hooks|both sides|wheels|piece|gripper|cube|them|it) (it |them |both hooks |the cube |up and )?level\b/, "When the angle stays the same, there's one less thing to control and get wrong."],
@@ -2983,21 +3011,25 @@ const pick9 = (list, a) => list.find(([, p]) => p.test(a.toLowerCase()));
 const dual = (t) => t.replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (m, a, b) => (metric ? a : b));
 const deepKey = (k, r) => (k ? DEEPK[`${k}@${r.y}`] || DEEPK[k] : DEEPT[r.s]) || "";
 const whyWeak = (k, r, t) => pick9(WEAK9, deepKey(k, r) + "|" + t), whyGood = (k, r, t) => pick9(GOOD9, deepKey(k, r) + "|" + t);
-function deepBox(key) {
-  const d = DEEP[key]; if (!d) return null;
-  const [name, how, parts, nums, bad, test, yes, no, sum] = d, part = (title, cls, ...k) => h("section", { class: cls }, h("h3", {}, title), ...k);
-  const rows = (a) => h("dl", { class: "facts9" }, ...a.map(([t, x]) => h("div", {}, h("dt", {}, dual(t)), h("dd", {}, dual(x)))));
-  return h("div", { class: "deep9" },
-    part(`How ${name} works`, null, h("ol", {}, ...how.map((t) => h("li", {}, dual(t))))),
-    part("Main parts", null, rows(parts)),
-    part("Numbers to start with", null, rows(nums), sum && h("a", { class: "button", href: "#/calculators/" + sum, onclick: () => viewer.open && viewer.close() }, "Try your own numbers")),
-    part("What usually goes wrong", "bad9", h("ul", {}, ...bad.map(([what, why, fix]) => h("li", {}, h("b", {}, dual(what)), h("p", {}, h("i", {}, "Why: "), dual(why)), h("p", { class: "fix9" }, h("i", {}, "Fix: "), dual(fix)))))),
-    part("Test it", null, h("p", {}, dual(test))),
-    h("div", { class: "if9" }, part("Build it if", "yes9", h("p", {}, dual(yes))), part("Skip it if", "skip9", h("p", {}, dual(no)))));
-}
-/* A fold that is only filled when it's opened, so the page stays quick. */
-function deepFold(title, make) {
-  let done = false; const box = h("details", { class: "about more9", ontoggle: () => { if (box.open && !done) { done = true; box.append(...make().filter(Boolean)); } } }, h("summary", {}, title)); return box;
+/* One mechanism as a flat spec sheet: headings on the left, tidy tables on the right, nothing folded away.
+   own = [title, how, [good, why], [weak, why], [fix, check]] */
+const CODES9 = ["None", "On and off", "Set positions", "Several parts together"], WEIGHTS9 = ["", "Light", "Medium", "Heavy"];
+function specSheet(key, own, hard, motors) {
+  const d = DEEP[key], row = (title, ...k) => h("section", {}, h("h3", {}, title), h("div", {}, ...k)), spec = (t, ...x) => h("div", {}, h("dt", {}, t), h("dd", {}, ...x));
+  const pairs = (a) => h("dl", { class: "pairs9" }, ...a.map(([t, x]) => spec(dual(t), dual(x))));
+  const trio = (t, c, [x, more]) => h("div", { class: c }, h("h4", {}, t), h("p", {}, x), more && h("p", { class: "small9" }, more));
+  const [name, how, parts, nums, bad, test, yes, no, sum, facts] = d || [], n = motors ?? facts?.[0];
+  const top = [hard > 0 && spec("Difficulty", LEVEL[hard]), n != null && spec("Usual motors", n === 0 ? "None" : String(n)), facts?.[1] != null && spec("Code", CODES9[facts[1]]), facts?.[2] > 0 && spec("Weight", WEIGHTS9[facts[2]])].filter(Boolean);
+  return h("div", { class: "spec9" },
+    top.length > 1 && h("dl", { class: "top9s" }, ...top),
+    own && row(own[0], h("p", {}, own[1]), h("div", { class: "trio9" }, trio("Strength", "plus9", own[2]), trio("Weakness", "minus9", own[3]), trio("Fix", "mend9", own[4]))),
+    ...(d ? [
+      row("How it works", h("ol", {}, ...how.map((t) => h("li", {}, dual(t))))),
+      row("Main parts", pairs(parts)),
+      row("Starting numbers", pairs(nums), sum && h("a", { class: "button", href: "#/calculators/" + sum, onclick: () => viewer.open && viewer.close() }, "Try your own numbers")),
+      row("Common problems", h("table", {}, h("thead", {}, h("tr", {}, ...["Problem", "Cause", "Fix"].map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, ...bad.map((b) => h("tr", {}, ...b.map((t, i) => h("td", { "data-t": ["", "Cause", "Fix"][i] }, dual(t)))))))),
+      row("How to test it", h("p", {}, dual(test))),
+      row("Is it right for you?", h("dl", { class: "pairs9" }, spec("Build it if", dual(yes)), spec("Skip it if", dual(no))))] : []));
 }
 
 /* ---- Compare: the decision at the bottom. It weighs how hard each one is, its usual motors, code and weight, and each CAD's own strong and weak spots. ---- */
